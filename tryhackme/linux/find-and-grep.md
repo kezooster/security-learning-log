@@ -24,6 +24,7 @@ Options:
 P.S. We can also use logical operations in find commands:
 - `find . ! -executable` finds files that are not executable (`!` stands for NOT logical operator).
 - `find . -name "example.txt" -o -name "example.md"` finds file that are example.txt or example.md (`-o` stands for OR logical operator).
+- `find / -size 33c 2>/dev/null` in this case we use 2>/dev/null to hide all errors to make sure that we see only clean output  
 
 ## grep
 

@@ -41,3 +41,42 @@ The password for the next level is stored in the only human-readable file in the
 1. Used `ls -la` and found the `inhere` directory, which contains 10 different files
 2. Used `file ./-*` to find the only human-readable file (ASCII text)
 3. Read the file `cat ./-file07` to get the password
+
+## Level 5 -> 6
+
+The password for the next level is stored in a file somewhere under the inhere directory and has all of the following properties:
+
+human-readable
+1033 bytes in size
+not executable
+
+1. Used command `find inhere -size 1033c -type f ! -executable`
+2. The output: inhere/maybehere07/.file2
+3. Read the file by `cat inhere/maybehere07/.file2` command
+
+## Level 6 -> 7
+
+The password for the next level is stored somewhere on the server and has all of the following properties:
+
+owned by user bandit7
+owned by group bandit6
+33 bytes in size
+
+1. I used the `ls -la` command, but I found nothing useful, so I decided to check the root folder.
+2. Since I already had the properties of the file, the solution was simple: `find / -size 33c -type f -user bandit7 -group bandit6`
+3. The output was full of errors, and to make it cleaner I used `find / -size 33c -type f -user bandit7 -group bandit6 2>/dev/null`
+4. I received the path `/var/lib/dpkg/info/bandit7.password` and used the `cat` command to read it.
+
+## Level 7 -> 8 
+
+The password for the next level is stored in the file data.txt next to the word millionth
+
+1. Solution for this task is very simple I have used command `grep 'millionth' data.txt` and the output gave me the key 
+
+## Level 8 -> 9 
+
+The password for the next level is stored in the file data.txt and is the only line of text that occurs only once
+
+1. This task was also simple all you need to do is to sort and combine it with uniq `sort data.txt | uniq -u`
+
+## Level 9 -> 10
