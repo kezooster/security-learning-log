@@ -80,3 +80,27 @@ The password for the next level is stored in the file data.txt and is the only l
 1. This task was also simple all you need to do is to sort and combine it with uniq `sort data.txt | uniq -u`
 
 ## Level 9 -> 10
+
+The password for the next level is stored in the file data.txt in one of the few human-readable strings, preceded by several ‘=’ characters.
+
+1. I have used `cat data.txt` to check how dose the file looked like the output gave me readable symbols mixed with unreadable 
+2. Then I have used `strings` command it helps us to clear unreadable symbols and mix it with grep since I know that password starts with '=' symbol
+3. Final command looks like: `strings data.txt | grep "="` 
+
+Mistake: I have tried to use `grep` on a binary file 
+
+## Level 10 -> 11
+
+The password for the next level is stored in the file data.txt, which contains base64 encoded data
+
+1.Since we know that file data.txt is encoded with base64 encryption I have used `base64 -d data.txt` and got the key for the next level
+
+## Level 11 -> 12 
+
+ 
+
+
+
+
+
+ 
