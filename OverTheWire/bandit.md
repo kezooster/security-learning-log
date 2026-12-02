@@ -40,7 +40,7 @@ The password for the next level is stored in the only human-readable file in the
 
 1. Used `ls -la` and found the `inhere` directory, which contains 10 different files
 2. Used `file ./-*` to find the only human-readable file (ASCII text)
-3. Read the file `cat ./-file07` to get the password
+3. Read the file with `cat ./-file07` to get the password
 
 ## Level 5 -> 6
 
@@ -50,9 +50,9 @@ human-readable
 1033 bytes in size
 not executable
 
-1. Used command `find inhere -size 1033c -type f ! -executable`
+1. Used the command `find inhere -size 1033c -type f ! -executable`
 2. The output: inhere/maybehere07/.file2
-3. Read the file by `cat inhere/maybehere07/.file2` command
+3. Read the file with the `cat inhere/maybehere07/.file2` command
 
 ## Level 6 -> 7
 
@@ -67,40 +67,41 @@ owned by group bandit6
 3. The output was full of errors, and to make it cleaner I used `find / -size 33c -type f -user bandit7 -group bandit6 2>/dev/null`
 4. I received the path `/var/lib/dpkg/info/bandit7.password` and used the `cat` command to read it.
 
-## Level 7 -> 8 
+## Level 7 -> 8
 
 The password for the next level is stored in the file data.txt next to the word millionth
 
-1. Solution for this task is very simple I have used command `grep 'millionth' data.txt` and the output gave me the key 
+1. The solution for this task is very simple: I used the command `grep 'millionth' data.txt`, and the output gave me the key.
 
-## Level 8 -> 9 
+## Level 8 -> 9
 
 The password for the next level is stored in the file data.txt and is the only line of text that occurs only once
 
-1. This task was also simple all you need to do is to sort and combine it with uniq `sort data.txt | uniq -u`
+1. This task was also simple: all you need to do is to sort and combine it with uniq: `sort data.txt | uniq -u`
 
 ## Level 9 -> 10
 
-The password for the next level is stored in the file data.txt in one of the few human-readable strings, preceded by several ‘=’ characters.
+The password for the next level is stored in the file data.txt in one of the few human-readable strings, preceded by several '=' characters.
 
-1. I have used `cat data.txt` to check how dose the file looked like the output gave me readable symbols mixed with unreadable 
-2. Then I have used `strings` command it helps us to clear unreadable symbols and mix it with grep since I know that password starts with '=' symbol
-3. Final command looks like: `strings data.txt | grep "="` 
+1. I used `cat data.txt` to check what the file looked like. The output gave me readable symbols mixed with unreadable ones.
+2. Then I used the `strings` command, which helps us to clear unreadable symbols, and mixed it with grep, since I knew that the password starts with the '=' symbol.
+3. The final command looks like this: `strings data.txt | grep "="`
 
-Mistake: I have tried to use `grep` on a binary file 
+Mistake: I tried to use `grep` on a binary file.
 
 ## Level 10 -> 11
 
 The password for the next level is stored in the file data.txt, which contains base64 encoded data
 
-1.Since we know that file data.txt is encoded with base64 encryption I have used `base64 -d data.txt` and got the key for the next level
+1. Since we know that the file data.txt is encoded with base64, I used `base64 -d data.txt` and got the key for the next level.
 
-## Level 11 -> 12 
+## Level 11 -> 12
 
- 
+The password for the next level is stored in the file data.txt, where all lowercase (a-z) and uppercase (A-Z) letters have been rotated by 13 positions 
+
+1. The solution is very simple: all we have to do is to use `tr` command. To move the letters by 13 the command should look like this: `cat data.txt | tr "A-Za-z" "N
+
+## Level 12 -> 13
 
 
 
-
-
- 

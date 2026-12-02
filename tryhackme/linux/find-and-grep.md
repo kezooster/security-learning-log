@@ -170,3 +170,26 @@ Options:
 - `-i` does not distinguish between uppercase and lowercase letters.
 
 P.S. When we use uniq, we always use it with sort, because sort resolves the problem of uniq, which is distinguishing adjacent lines.
+
+## tr
+
+What it does: replaces letters from the first set with letters at the same places in the second set.
+
+Syntax:
+`tr 'set1' 'set2'`
+
+Note: tr can't read a file by name, so we give it text with a pipe: `cat file.txt | tr ...`
+
+Example:
+```bash
+echo "cab" | tr 'abc' 'xyz'
+zxy
+```
+
+Ranges:
+- `a-z` means all lowercase letters, `A-Z` means all uppercase letters
+- ranges can be joined: `a-cx-z` = abcxyz. Example:
+```bash
+echo "Hello" | tr 'A-Za-z' 'D-ZA-Cd-za-c'
+Khoor
+```
