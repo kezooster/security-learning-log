@@ -103,5 +103,32 @@ The password for the next level is stored in the file data.txt, where all lowerc
 
 ## Level 12 -> 13
 
+The password for the next level is stored in the file data.txt, which is a hexdump of a file that has been repeatedly compressed. For this level it may be useful to create a directory under /tmp in which you can work. Use mkdir with a hard to guess directory name. Or better, use the command “mktemp -d”. Then copy the datafile using cp.	
+
+1. I created a temporary directory with `mktemp -d` and copied data.txt into it: `cp ~/data.txt /tmp/tmp.LaheBzxj5w`
+2. I read the file with `cat data.txt`. The hexdump starts with `1f 8b`, the gzip magic bytes.
+3. I converted the hexdump back to binary: `xxd -r data.txt > temp_data`
+4. I checked the result with `file temp_data`:
+`temp_data: gzip compressed data, was "data2.bin", last modified: Sun Oct 25 13:37:05 2026, max compression, from Unix, original size modulo 2^32 580`
+5. `gzip -d` needs a `.gz` extension, so I renamed the file: `mv temp_data temp_data.gz`
+6. I decompressed it: `gzip -d temp_data.gz`
+7. `file temp_data` now reported a bzip2 archive.
+8. I renamed and decompressed it: `mv temp_data temp_data.bz2`, `bzip2 -d temp_data.bz2`
+9. `file` showed gzip again.
+10. I repeated the gzip steps: `mv temp_data temp_data.gz`, `gzip -d temp_data.gz`
+11. `file` showed `POSIX tar archive (GNU)`. I extracted it with `tar -xf temp_data` and got data5.bin.
+12. data5.bin was another tar archive: `tar -xf data5.bin`
+13. That gave me data6.bin, also a tar archive: `tar -xf data6.bin`
+14. Out came data8.bin, a gzip file: `mv data8.bin data8.gz`, `gzip -d data8.gz`
+15. The last file, data8, is ASCII text and contains the password.
+
+
+
+
+
+
+
+
+
 
 

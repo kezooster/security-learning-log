@@ -1,8 +1,8 @@
-\# Encoding
+# Encoding
 
 
 
-\## The difference between Encoding, Encryption and Hashing
+## The difference between Encoding, Encryption and Hashing
 
 
 
@@ -18,7 +18,7 @@ Hashing: you can hash the information, but you can't turn it back, and the same 
 
 
 
-\## base64
+## base64
 
 
 
@@ -28,9 +28,9 @@ What it is: its an encoding that write any data (even binary) using only 64 safe
 
 How to recognize:
 
-* Only A-Z, a-z, 0-9, +, /
-* Often ends with `=` or `==`
-* Length is divisible by 4
+- Only A-Z, a-z, 0-9, +, /
+- Often ends with `=` or `==`
+- Length is divisible by 4
 
 
 
@@ -40,8 +40,8 @@ How it works: every 3 bytes of data become 4 base64 symbols. If there are not en
 
 Commads:
 
-* encode: `echo -n "text" | base64`
-* decode: `echo "dGV4dA==" | base64 -d` or `base64 -d file.txt`
+- encode: `echo -n "text" | base64`
+- decode: `echo "dGV4dA==" | base64 -d` or `base64 -d file.txt`
 
 
 
@@ -71,7 +71,7 @@ Where it is used: email attachments, HTTP Basic Authentication, JWT tokens, CTF 
 
 
 
-\## ROT13
+## ROT13
 
 
 
@@ -81,8 +81,8 @@ What it is: its a simple cipher and it gives no security because its work like e
 
 How to recongize:
 
-* looks like a text but the letters are messed up
-* spaces, numbers and symbols are in the same positions 
+- looks like a text but the letters are messed up
+- spaces, numbers and symbols are in the same positions 
 
 
 
@@ -98,7 +98,7 @@ command:
 
 
 
-* encode/decode: `cat encode.txt | "abc" "fgh"`
+- encode/decode: `cat encode.txt | "abc" "fgh"`
 
 
 
