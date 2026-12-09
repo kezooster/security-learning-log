@@ -112,5 +112,31 @@ Uryyb -> Hello
 
 ```
 
+## hex
 
+What it is: a way to write bytes using base 16. It uses the digits 0-9 and the letters a-f. One byte (0-255) always takes two hex digits, from `00` to `ff`.
+
+How to recognize:
+- only `0-9` and `a-f` (or `A-F`)
+- even length, because each byte is two symbols
+- sometimes `0x` before a number (`0x48`) or spaces between pairs (`48 69`)
+
+How it works: one hex digit holds 4 bits, so two digits hold 8 bits, one byte. To get a decimal number, multiply the first digit by 16 and add the second: `48` = 4 x 16 + 8 = 72, and 72 is `H` in ASCII.
+
+Useful values:
+- `41` = A, `61` = a, `30` = 0
+- `20` = space, `0a` = new line
+
+Commands:
+- encode: `echo -n "Hi" | xxd -p`
+- decode: `echo "4869" | xxd -r -p`
+
+Example:
+```bash
+echo -n "password" | xxd -p
+70617373776f7264
+
+echo "70617373776f7264" | xxd -r -p
+password
+```
 
