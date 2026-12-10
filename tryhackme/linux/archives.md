@@ -1,8 +1,8 @@
-\# File types and archives
+# File types and archives
 
 
 
-\## file
+## file
 
 
 
@@ -30,11 +30,11 @@ temp\_data: gzip compressed data, was "data2.bin"
 
 Options:
 
-\- `-z` looks inside a compressed file
+- `-z` looks inside a compressed file
 
 
 
-\## xxd
+## xxd
 
 
 
@@ -64,27 +64,27 @@ xxd hello.txt
 
 Each line has three parts:
 
-\- offset: the number of the first byte in the line (`00000000:`)
+- offset: the number of the first byte in the line (`00000000:`)
 
-\- bytes in hex: two hex digits for each byte (`48` = H, `65` = e)
+- bytes in hex: two hex digits for each byte (`48` = H, `65` = e)
 
-\- the same bytes as text: unreadable bytes show up as a dot (`0a` is a new line)
+- the same bytes as text: unreadable bytes show up as a dot (`0a` is a new line)
 
 
 
 Options:
 
-\- `-r` turns a hexdump back into a file: `xxd -r dump.txt > file`
+- `-r` turns a hexdump back into a file: `xxd -r dump.txt > file`
 
-\- `-p` prints only hex, without the offset and the text column
+- `-p` prints only hex, without the offset and the text column
 
-\- `-r -p` turns plain hex back into bytes: `echo "4869" | xxd -r -p` gives `Hi`
+- `-r -p` turns plain hex back into bytes: `echo "4869" | xxd -r -p` gives `Hi`
 
-\- `-l N` shows only the first N bytes, useful to check magic bytes: `xxd -l 8 file`
+- `-l N` shows only the first N bytes, useful to check magic bytes: `xxd -l 8 file`
 
-\- `-s N` skips the first N bytes
+- `-s N` skips the first N bytes
 
-\- `-c N` puts N bytes in one line instead of 16
+- `-c N` puts N bytes in one line instead of 16
 
 
 
@@ -98,15 +98,15 @@ Note: save binary output to a file with `>`. Binary bytes on the screen look lik
 
 Magic bytes I can check with `xxd -l`:
 
-\- gzip: `1f 8b`
+- gzip: `1f 8b`
 
-\- bzip2: `42 5a 68` (BZh)
+- bzip2: `42 5a 68` (BZh)
 
-\- PNG: `89 50 4e 47`
+- PNG: `89 50 4e 47`
 
 
 
-\## gzip
+## gzip
 
 
 
@@ -138,11 +138,11 @@ temp\_data
 
 Options:
 
-\- `-d` decompresses the file (same as `gunzip`)
+- `-d` decompresses the file (same as `gunzip`)
 
-\- `-k` keeps the original file
+- `-k` keeps the original file
 
-\- `zcat file.gz` shows the content without decompressing
+- `zcat file.gz` shows the content without decompressing
 
 
 
@@ -156,7 +156,7 @@ Magic bytes: `1f 8b`
 
 
 
-\## bzip2
+## bzip2
 
 
 
@@ -188,11 +188,11 @@ temp\_data
 
 Options:
 
-\- `-d` decompresses the file (same as `bunzip2`)
+- `-d` decompresses the file (same as `bunzip2`)
 
-\- `-k` keeps the original file
+- `-k` keeps the original file
 
-\- `bzcat file.bz2` shows the content without decompressing
+- `bzcat file.bz2` shows the content without decompressing
 
 
 
@@ -206,7 +206,7 @@ Magic bytes: `42 5a 68` (BZh)
 
 
 
-\## tar
+## tar
 
 
 
@@ -236,15 +236,15 @@ data5.bin  temp\_data
 
 Options:
 
-\- `-x` extracts files
+- `-x` extracts files
 
-\- `-f` points to the archive file
+- `-f` points to the archive file
 
-\- `-t` lists the files inside without extracting them
+- `-t` lists the files inside without extracting them
 
-\- `-v` prints the names of extracted files
+- `-v` prints the names of extracted files
 
-\- `-c` creates a new archive: `tar -cf archive.tar file1 file2`
+- `-c` creates a new archive: `tar -cf archive.tar file1 file2`
 
 
 
