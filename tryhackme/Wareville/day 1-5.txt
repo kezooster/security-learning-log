@@ -1,31 +1,21 @@
 # Day 1
 
-In the day one of free tryhackme christmass course tell us about how to use Local Users and Groups and Event Viewer.
+On the first day of the free TryHackMe Christmas course, we learned how to use Local Users and Groups and Event Viewer.
 
-## Local Users and Groups 
+## Local Users and Groups
 
-Windows have 2 types of account:
+Windows has 2 types of accounts:
 
-- Standart User that have limited permision 
+- Standard User, which has limited permissions.
+- Administrator, which has full control over the system.
 
-- Administrator that have full control over the system
+Groups clarify which permissions an account has. Standard users belong to the Users group, while administrators belong to the Administrators group. Windows also has built-in accounts: Administrator and Guest.
 
-Groups clarify which accounts you get standart user goes in Users group while admins go in the Administrator group. Windows have built in accounts - Administrator and Guest. 
-
-Note: We can see all users and their group by opening lusrmgr.msc
+Note: We can see all users and their groups by opening `lusrmgr.msc`.
 
 ## Event Viewer
 
-Its a windows record that contains log of events with Events IDs. Important IDs:
+It is a Windows tool that contains event logs with Event IDs. Important IDs:
 
-- 4720: created a user account
-
-- 4624: successfull login 
-
-
-
-
-
-
-
-
+- 4720: A user account was created.
+- 4624: Successful login.
