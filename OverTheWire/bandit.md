@@ -122,6 +122,23 @@ The password for the next level is stored in the file data.txt, which is a hexdu
 14. Out came data8.bin, a gzip file: `mv data8.bin data8.gz`, `gzip -d data8.gz`
 15. The last file, data8, is ASCII text and contains the password.
 
+## Level 13 -> 14
+
+The password for the next level is stored in /etc/bandit_pass/bandit14 and can only be read by user bandit14. For this level, you don’t get the next password, but you get a private SSH key that can be used to log into the next level. Look at the commands that logged you into previous bandit levels, and find out how to use the key for this level.
+If you need help with this level: a hint file can be found in the home directory.
+Make sure to read the error messages as they are informative.
+
+1. I checked home folder for some hidden files by using command `ls -la` and found file called `sshkey.private` that file contains a private key for ssh connection 
+2. Then I have copied this file by using command `scp -P 2220 bandit13@bandit.labs.overthewire.org:~/sshkey.private "C:/Users/Michael/Downloads/bandit14.key"`
+3. As the final step I have connect to bandit 14 by command `ssh -i C:/Users/Michael/Downloads/bandit14.key bandit14@bandit.labs.overthewire.org -p 2220` and recieved password by `cat /etc/bandit_pass/bandit14`
+
+## Level 14 -> 15
+
+The password for the next level can be retrieved by submitting the password of the current level to port 30000 on localhost.
+
+1. This level is quite simple all we need to do is to run command `nc localhost -p 30000` and enter password from level 13 -> 14 
+
+## Level 15 -> 16
 
 
 
