@@ -140,6 +140,28 @@ The password for the next level can be retrieved by submitting the password of t
 
 ## Level 15 -> 16
 
+The password for the next level can be retrieved by submitting the password of the current level to port 30001 on localhost using SSL/TLS encryption.
+
+1. To connect through SSL/TLS we need to use command `openssl s_client -connect localhost:30001` 
+2. After we enter this command we just enter password and thats it 
+
+## Level 16 -> 17
+
+The credentials for the next level can be retrieved by submitting the password of the current level to a port on localhost in the range 31000 to 32000. First find out which of these ports have a server listening on them. Then find out which of those speak SSL/TLS and which don’t. There is only 1 server that will give the next credentials, the others will simply send back to you whatever you send to it.
+
+1. I have used `nc -vz localhost 31000-32000`
+2. Then I have copied the output into `echo` command and used pipe line with `grep` final command looked like this: `echo "[Output]" | grep "succeeded!"
+3. Afterward I have got this output:
+Connection to localhost (127.0.0.1) 31046 port [tcp/*] succeeded!
+Connection to localhost (127.0.0.1) 31518 port [tcp/*] succeeded!
+Connection to localhost (127.0.0.1) 31691 port [tcp/*] succeeded!
+Connection to localhost (127.0.0.1) 31790 port [tcp/*] succeeded!
+Connection to localhost (127.0.0.1) 31960 port [tcp/*] succeeded!
+4. By using command openssl s_client -connect localhost:[port-from-the-output] -quiet (the correct one was 31790) 
+5. Then I have recieved private key and by using ssh -i[copied-path-to-the-file-with-private-key] bandit17@bandit.labs.overthewire.org -p 2220 
+
+
+
 
 
 
