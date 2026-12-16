@@ -44,4 +44,38 @@ Even a strong password can be stolen. For example, a hacker can create a phishin
 - something you have
 - something you are
 
+# Day 3
+
+On the third day I learned what phishing is and how to recognize it.
+
+## What is phishing?
+
+Phishing is a social engineering cyberattack. It looks like a normal email, but it tries to steal sensitive information such as logins, passwords and other credentials.
+
+## Why phishing works
+
+A convincing email pulls on predictable psychological levers:
+
+- Authority: the email claims to come from the reader's own employer.
+- A tempting offer: an unexpected gift lowers our guard.
+- Urgency: a time limit pushes us to act fast.
+
+## The phishing model
+
+1. Pick a target
+2. Build the bait (create a convincing story)
+3. Send it
+4. The hook (the link)
+5. The payoff (logins, credentials, passwords)
+
+## Red flags in emails
+
+- **Display name** - don't trust display names, because anyone can set them to anything. Look at the real email address behind the name, and if it looks suspicious, treat it as a red flag.
+- **Lookalike domains** - attackers register domains that look like the real one (example.com and examplee.com).
+- **Masked links** - a suspicious link can hide under a button. To see where it really goes, hover over it.
+- **Urgency** - a time limit creates pressure and pushes us into a bad decision.
+- **Generic greetings** - "Dear Customer" instead of your name means the email went to thousands of people.
+
+
+
 
