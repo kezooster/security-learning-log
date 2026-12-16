@@ -19,3 +19,29 @@ It is a Windows tool that contains event logs with Event IDs. Important IDs:
 
 - 4720: A user account was created.
 - 4624: Successful login.
+
+# Day 2
+
+On day two, we learned how to create a strong password and how password managers and MFA work.
+
+## How to create a strong password?
+
+To create a strong password, we have to follow a few rules:
+
+- Length: the password has to be at least 16 characters long.
+- Complexity: the password has to contain a mix of characters.
+- Uniqueness: the password shouldn't be used more than once.
+
+## Password Manager
+
+A password manager generates a unique password for every account and saves them all. All you need to remember is the master password.
+
+## MFA
+
+Even a strong password can be stolen. For example, a hacker can create a phishing website that looks exactly like the real one, and a user can fall into this trap. MFA ensures that even if your password is stolen, the hacker won't be able to get into your account. MFA consists of:
+
+- something you know
+- something you have
+- something you are
+
+
