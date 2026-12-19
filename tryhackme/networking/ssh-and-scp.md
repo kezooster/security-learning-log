@@ -16,7 +16,9 @@ SSH is a secure protocol that allows us to connect to different pc remotely via 
 
 Syntaxsis:
 
-`ssh [option] [username]@[hostname or IP address] -p [port]` 
+`ssh [option] [username]@[hostname or IP address] -p [port] [command]` 
+
+At the end of an ssh command, we can add a Linux command, and SSH runs it immediately.
 
 
 

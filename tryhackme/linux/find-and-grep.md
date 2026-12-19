@@ -193,3 +193,43 @@ Ranges:
 echo "Hello" | tr 'A-Za-z' 'D-ZA-Cd-za-c'
 Khoor
 ```
+
+## diff
+
+What it does: compares 2 files line by line and prints the lines that differ.
+
+Syntax:
+`diff [options] [file1] [file2]`
+
+Example:
+```bash
+cat file1
+apple
+banana
+cherry
+
+cat file2
+apple
+orange
+cherry
+
+diff file1 file2
+2c2
+< banana
+---
+> orange
+```
+
+How to read it:
+- `<` marks a line from file1, `>` marks a line from file2
+- `2c2` tells you to change line 2 of file1 into line 2 of file2 (`a` means add, `d` means delete)
+
+Options:
+- `-y` puts both files side by side
+- `-u` prints the changes in "unified" format, like git
+- `-q` tells you if the files differ and skips the lines
+- `-i` ignores upper and lower case
+
+
+
+

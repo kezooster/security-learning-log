@@ -160,6 +160,27 @@ Connection to localhost (127.0.0.1) 31960 port [tcp/*] succeeded!
 4. By using command openssl s_client -connect localhost:[port-from-the-output] -quiet (the correct one was 31790) 
 5. Then I have recieved private key and by using ssh -i[copied-path-to-the-file-with-private-key] bandit17@bandit.labs.overthewire.org -p 2220 
 
+## Level 17 -> 18
+
+There are 2 files in the homedirectory: passwords.old and passwords.new. The password for the next level is in passwords.new and is the only line that has been changed between passwords.old and passwords.new
+
+1. To compare 2 files between each other I have used command `diff password.new password.old` afterward output gave me password 
+
+## Level 18 -> 19 
+
+The password for the next level is stored in a file readme in the homedirectory. Unfortunately, someone has modified .bashrc to log you out when you log in with SSH.
+
+1. When we connect with SSH, we can add another command at the end of the ssh command, and SSH runs it right away. So I ran `ssh bandit18@bandit.labs.overthewire.org -p 2220 cat readme` and got the password.
+
+## Level 19 -> 20
+
+To gain access to the next level, you should use the setuid binary in the homedirectory. Execute it without arguments to find out how to use it. The password for this level can be found in the usual place (/etc/bandit_pass), after you have used the setuid binary.
+
+1. I ran `ls -la` and found a program called `bandit20-do` with the rights `-rwsr-x---`. Its owner is bandit20 and its group is bandit19.
+2. The `s` stands for setuid: the program runs with its owner's rights, whoever starts it. The group rights `r-x` let me, as bandit19, run it.
+3. Every command I put after `./bandit20-do` runs as bandit20. I checked it with `./bandit20-do id`, which showed `euid=11020(bandit20)`.
+4. I got the password with `./bandit20-do cat /etc/bandit_pass/bandit20`.
+
 
 
 
